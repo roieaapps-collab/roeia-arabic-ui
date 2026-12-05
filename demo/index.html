@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبة واجهات رؤية العربية — Roeia Arabic UI Kit</title>
+<meta name="description" content="مكتبة مكونات واجهة عربية RTL: أزرار، حقول، منتقي تاريخ هجري/ميلادي، جداول بيانات، إدخال هاتف وعملات — HTML/CSS وReact.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/roeia-ui.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body class="rk-root">
+
+<header class="g-header">
+  <div class="g-header-inner">
+    <a class="g-brand" href="#top" aria-label="رؤية — مكتبة الواجهات العربية">
+      <img src="logo.svg" alt="شعار رؤية">
+      <span class="g-brand-text">
+        <strong>مكتبة واجهات رؤية العربية</strong>
+        <small>Roeia Arabic UI Kit v1.0.0</small>
+      </span>
+    </a>
+    <div class="g-header-actions">
+      <button class="g-toggle-btn" id="themeToggle" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+        <span>الوضع الليلي</span>
+      </button>
+      <button class="g-toggle-btn" id="dirToggle" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+        <span>LTR</span>
+      </button>
+      <a class="g-toggle-btn" href="https://github.com/roieaapps-collab/roeia-arabic-ui" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="g-hero" id="top">
+  <div class="g-hero-inner">
+    <h1>مكونات واجهة عربية، جاهزة للنسخ واللصق</h1>
+    <p>عناصر واجهة عربية جاهزة تعمل وحدها دون مكتبات خارجية: منتقي تاريخ هجري وميلادي، وحقل هاتف عربي يتحقق من الرقم أثناء الكتابة، وجداول ببحث عربي ذكي. كل عنصر متاح بنسخة <bdi>HTML</bdi> ونسخة <bdi>React</bdi> — جرّبه هنا مباشرة ثم انسخ الكود.</p>
+    <div class="g-hero-badges">
+      <span class="rk-badge rk-badge--info">RTL أولاً</span>
+      <span class="rk-badge rk-badge--success">تعمل وحدها</span>
+      <span class="rk-badge rk-badge--neutral">HTML + React</span>
+      <span class="rk-badge rk-badge--warning">هجري + ميلادي</span>
+      <span class="rk-badge rk-badge--neutral">WCAG AA</span>
+    </div>
+  </div>
+</section>
+
+<div class="g-layout">
+  <aside class="g-sidebar">
+    <h2>المكونات</h2>
+    <nav class="g-nav" id="sideNav" aria-label="مكونات المكتبة">
+      <a href="#buttons">الأزرار <span class="g-nav-en">Buttons</span></a>
+      <a href="#fields">الحقول والإدخال <span class="g-nav-en">Fields</span></a>
+      <a href="#phone">إدخال الهاتف <span class="g-nav-en">PhoneInput</span></a>
+      <a href="#currency">إدخال العملات <span class="g-nav-en">CurrencyInput</span></a>
+      <a href="#datepicker">منتقي التاريخ <span class="g-nav-en">DatePicker</span></a>
+      <a href="#datatable">جدول البيانات <span class="g-nav-en">DataTable</span></a>
+      <a href="#tabs">التبويبات <span class="g-nav-en">Tabs</span></a>
+      <a href="#modal">النافذة المنبثقة <span class="g-nav-en">Modal</span></a>
+      <a href="#toast">التنبيهات <span class="g-nav-en">Toast</span></a>
+      <a href="#pagination">الترقيم <span class="g-nav-en">Pagination</span></a>
+      <a href="#stepper">خطوات التقدم <span class="g-nav-en">Stepper</span></a>
+      <a href="#rating">التقييم <span class="g-nav-en">Rating</span></a>
+      <a href="#search">البحث <span class="g-nav-en">Search</span></a>
+      <a href="#toggles">المفاتيح والاختيار <span class="g-nav-en">Toggle</span></a>
+      <a href="#badges">الشارات والتنبيهات <span class="g-nav-en">Badges</span></a>
+      <a href="#feedback">حالات التحميل والفراغ <span class="g-nav-en">Skeleton</span></a>
+      <a href="#avatar">الصورة الرمزية والمسار <span class="g-nav-en">Avatar</span></a>
+      <a href="#formatting">تنسيق الأرقام والتواريخ <span class="g-nav-en">Formatting</span></a>
+      <a href="#tokens">ألوان وخطوط <span class="g-nav-en">Tokens</span></a>
+    </nav>
+  </aside>
+
+  <main class="g-main">
+
+    <!-- ================= Buttons ================= -->
+    <section class="g-section" id="buttons">
+      <div class="g-section-head">
+        <h2>الأزرار <span class="g-en">Buttons</span></h2>
+        <p>خمسة أشكال وثلاثة أحجام، مع حالة انتظار وحالة إيقاف. جرّب زر الانتظار: يعرض مؤشر دوران ثم يعود كما كان.</p>
+      </div>
+      <div class="g-demo">
+        <div class="g-demo-label">الأنماط</div>
+        <div class="g-demo-row">
+          <button class="rk-btn rk-btn--primary" type="button">أساسي</button>
+          <button class="rk-btn rk-btn--accent" type="button">مميز</button>
+          <button class="rk-btn rk-btn--secondary" type="button">ثانوي</button>
+          <button class="rk-btn rk-btn--ghost" type="button">شفاف</button>
+          <button class="rk-btn rk-btn--danger" type="button">حذف</button>
+          <button class="rk-btn rk-btn--primary" type="button" disabled>معطّل</button>
+        </div>
+        <div class="g-demo-label" style="margin-block-start:18px">الأحجام وحالة التحميل</div>
+        <div class="g-demo-row">
+          <button class="rk-btn rk-btn--primary rk-btn--sm" type="button">صغير</button>
+          <button class="rk-btn rk-btn--primary" type="button">متوسط</button>
+          <button class="rk-btn rk-btn--primary rk-btn--lg" type="button">كبير</button>
+          <button class="rk-btn rk-btn--accent" type="button" id="loadingBtn">إرسال الطلب</button>
+        </div>
+        <div class="g-out" id="buttonsOut" aria-live="polite"></div>
+      </div>
+      <div class="g-code" data-snippet="buttons"></div>
+    </section>
+
+    <!-- ================= Fields ================= -->
+    <section class="g-section" id="fields">
+      <div class="g-section-head">
+        <h2>الحقول والإدخال <span class="g-en">Fields &amp; Inputs</span></h2>
+        <p>حقل مع عنوان وتلميح ورسالة خطأ تصل لقارئات الشاشة أيضاً. اكتب بريداً غير صحيح واخرج من الحقل لترى شكل الخطأ.</p>
+      </div>
+      <div class="g-demo">
+        <div class="g-demo-grid">
+          <div class="rk-field">
+            <label for="fName">الاسم الكامل</label>
+            <input class="rk-input" id="fName" type="text" placeholder="مثال: محمد أحمد" autocomplete="name">
+            <p class="rk-hint">كما يظهر في بطاقة الهوية</p>
+          </div>
+          <div class="rk-field" id="emailField">
+            <label for="fEmail">البريد الإلكتروني</label>
+            <input class="rk-input rk-input--ltr" id="fEmail" type="email" placeholder="name@example.com" autocomplete="email" aria-describedby="fEmailHint fEmailError">
+            <p class="rk-hint" id="fEmailHint">سنرسل تأكيد الطلب إلى هذا البريد</p>
+            <p class="rk-error" id="fEmailError" hidden>أدخل بريداً إلكترونياً صحيحاً</p>
+          </div>
+          <div class="rk-field">
+            <label for="fCity">المدينة</label>
+            <span class="rk-select-wrap">
+              <select class="rk-select" id="fCity">
+                <option value="">اختر المدينة…</option>
+                <option>الرياض</option><option>جدة</option><option>الدمام</option>
+                <option>القاهرة</option><option>الإسكندرية</option><option>دبي</option>
+              </select>
+            </span>
+          </div>
+          <div class="rk-field">
+            <label for="fNotes">ملاحظات</label>
+            <textarea class="rk-textarea" id="fNotes" rows="3" placeholder="اكتب ملاحظاتك هنا…"></textarea>
+          </div>
+        </div>
+        <div class="g-out" id="fieldsOut" aria-live="polite"></div>
+      </div>
+      <div class="g-code" data-snippet="fields"></div>
+    </section>
+
+    <!-- ================= PhoneInput ================= -->
+    <section class="g-section" id="phone">
+      <div class="g-section-head">
+        <h2>إدخال الهاتف <span class="g-en">PhoneInput</span></h2>
+        <p>اختيار دولة عربية مع تنسيق فوري أثناء الكتابة وتحقق من الرقم. جرّب رقماً سعودياً يبدأ بـ <bdi dir="ltr">5</bdi> أو مصرياً يبدأ بـ <bdi dir="ltr">01</bdi> — حقل الرقم نفسه اتجاهه LTR دائماً.</p>
+      </div>
+      <div class="g-demo">
+        <div class="rk-field" style="max-width:460px">
+          <label for="phoneNumber">رقم الجوال</label>
+          <div class="rk-phone-input" id="phoneDemo">
+            <span class="rk-select-wrap">
+              <select class="rk-select" id="phoneCountry" aria-label="الدولة">
+                <option value="SA" data-dial="+966" selected>السعودية ‎+966</option>
+                <option value="EG" data-dial="+20">مصر ‎+20</option>
+                <option value="AE" data-dial="+971">الإمارات ‎+971</option>
+                <option value="KW" data-dial="+965">الكويت ‎+965</option>
+                <option value="QA" data-dial="+974">قطر ‎+974</option>
+                <option value="BH" data-dial="+973">البحرين ‎+973</option>
+                <option value="OM" data-dial="+968">عُمان ‎+968</option>
+                <option value="JO" data-dial="+962">الأردن ‎+962</option>
+                <option value="MA" data-dial="+212">المغرب ‎+212</option>
+                <option value="DZ" data-dial="+213">الجزائر ‎+213</option>
+              </select>
+            </span>
+            <input class="rk-input" id="phoneNumber" type="tel" dir="ltr" inputmode="numeric" autocomplete="tel-national" placeholder="5X XXX XXXX" aria-describedby="phoneHint">
+          </div>
+          <p class="rk-hint" id="phoneHint">٩ أرقام تبدأ بـ 5، بدون صفر</p>
+        </div>
+        <div class="g-out" id="phoneOut" aria-live="polite"></div>
+      </div>
+      <div class="g-code" data-snippet="phone"></div>
+    </section>
+
+    <!-- ================= CurrencyInput ================= -->
+    <section class="g-section" id="currency">
+      <div class="g-section-head">
+        <h2>إدخال العملات <span class="g-en">CurrencyInput</span></h2>
+        <p>يفصل الآلاف تلقائياً أثناء الكتابة، ويبدّل بين الأرقام الغربية (123) والمشرقية (١٢٣)، ويعطيك القيمة الرقمية نفسها. اكتب مبلغاً ثم بدّل نظام الأرقام.</p>
+      </div>
+      <div class="g-demo">
+        <div class="g-demo-row" style="align-items:flex-start">
+          <div class="rk-field" style="min-width:260px">
+            <label for="currencyAmount">المبلغ</label>
+            <div class="rk-currency-input" id="currencyDemo" data-digits="arab">
+              <input class="rk-input" id="currencyAmount" type="text" inputmode="decimal" placeholder="٠">
+              <span class="rk-currency-suffix" id="currencySuffix">ر.س</span>
+            </div>
+          </div>
+          <div class="rk-field">
+            <label for="currencySelect">العملة</label>
+            <span class="rk-select-wrap">
+              <select class="rk-select" id="currencySelect">
+                <option value="SAR" selected>ريال سعودي</option>
+                <option value="EGP">جنيه مصري</option>
+                <option value="AED">درهم إماراتي</option>
+              </select>
+            </span>
+          </div>
+          <div class="rk-field">
+            <span class="rk-label">نظام الأرقام</span>
+            <div class="rk-tabs">
+              <div role="tablist" aria-label="نظام الأرقام" id="digitsTabs">
+                <button role="tab" type="button" aria-selected="true" data-digits="arab">١٢٣ عربية</button>
+                <button role="tab" type="button" aria-selected="false" data-digits="latn">123 غربية</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g-out" id="currencyOut" aria-live="polite"></div>
+      </div>
+      <div class="g-code" data-snippet="currency"></div>
+    </section>
+
+    <!-- ================= DatePicker ================= -->
+    <section class="g-section" id="datepicker">
+      <div class="g-section-head">
+        <h2>منتقي التاريخ <span class="g-en">DatePicker</span></h2>
+        <p>تقويم مزدوج: بدّل بين الهجري والميلادي، تنقّل بين الشهور، واختر يوماً لتراه بالتقويمين معاً. الرقم الصغير تحت كل يوم هو مقابله بالتقويم الآخر. التنقل بلوحة المفاتيح: الأسهم تحرّك اليوم (مع انعكاس RTL)، وEnter للاختيار.</p>
+      </div>
+      <div class="g-demo">
+        <div id="datepickerDemo" style="display:flex;justify-content:center"></div>
+        <div class="g-demo-row" style="justify-content:center;margin-block-start:12px">
+          <button class="rk-btn rk-btn--secondary rk-btn--sm" type="button" id="dpToday">الانتقال إلى اليوم</button>
+        </div>
+        <div class="g-out" id="datepickerOut" aria-live="polite"></div>
+      </div>
+      <div class="g-code" data-snippet="datepicker"></div>
+    </section>
+
+    <!-- ================= DataTable ================= -->
+    <section class="g-section" id="datatable">
+      <div class="g-section-head">
+        <h2>جدول البيانات <span class="g-en">DataTable</span></h2>
+        <p>فرز بالضغط على عنوان العمود، وبحث عربي ذكي يتجاهل الهمزات والتاء المربوطة — جرّب البحث عن «قهوه» وستجد «قهوة». الصفوف تُقسّم على صفحات.</p>
+      </div>
+      <div class="g-demo">
+        <div id="tableWrap">
+          <div class="rk-table-toolbar">
+            <div class="rk-search">
+              <label class="rk-visually-hidden" for="tableSearch">بحث في المنتجات</label>
+              <span class="rk-search__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              </span>
+              <input class="rk-input" id="tableSearch" type="search" placeholder="ابحث عن منتج…" data-rk-table-search>
+              <button class="rk-search__clear" type="button" id="tableSearchClear" aria-label="مسح البحث" hidden>×</button>
+            </div>
+          </div>
+          <div class="rk-table-wrap">
+            <table class="rk-table" id="productsTable">
+              <thead>
+                <tr>
+                  <th scope="col" data-sort="name">المنتج</th>
+                  <th scope="col" data-sort="category">التصنيف</th>
+                  <th scope="col" data-sort="price">السعر (ر.س)</th>
+                  <th scope="col" data-sort="stock">المخزون</th>
+                  <th scope="col">الحالة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>قهوة عربية فاخرة</td><td>مشروبات</td><td class="rk-num">٨٥</td><td class="rk-num">١٢٠</td><td><span class="rk-badge rk-badge--success">متوفر</span></td></tr>
+                <tr><td>تمر سكري</td><td>حلويات</td><td class="rk-num">٤٥</td><td class="rk-num">٣٠٠</td><td><span class="rk-badge rk-badge--success">متوفر</span></td></tr>
+                <tr><td>عسل سدر طبيعي</td><td>أغذية</td><td class="rk-num">١٨٠</td><td class="rk-num">٣</td><td><span class="rk-badge rk-badge--warning">قارب النفاد</span></td></tr>
+                <tr><td>زيت زيتون بكر</td><td>أغذية</td><td class="rk-num">٩٥</td><td class="rk-num">٦٤</td><td><span class="rk-badge rk-badge--success">متوفر</span></td></tr>
+                <tr><td>شاي أخضر مغربي</td><td>مشروبات</td><td class="rk-num">٣٨</td><td class="rk-num">٠</td><td><span class="rk-badge rk-badge--danger">نفد</span></td></tr>
+                <tr><td>بهارات مشكلة</td><td>أغذية</td><td class="rk-num">٢٧</td><td class="rk-num">٢١٠</td><td><span class="rk-badge rk-badge--success">متوفر</span></td></tr>
+                <tr><td>مكسرات مشكلة فاخرة</td><td>تسالي</td><td class="rk-num">١٤٠</td><td class="rk-num">٤٨</td><td><span class="rk-badge rk-badge--success">متوفر</span></td></tr>
+                <tr><td>شوكولاتة داكنة</td><td>حلويات</td><td class="rk-num">٣٢</td><td class="rk-num">٥</td><td><span class="rk-badge rk-badge--warning">قارب النفاد</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <nav class="rk-pagination" data-rk-table-pagination aria-label="صفحات الجدول" style="margin-block-start:14px"></nav>
+        </div>
+        <div class="g-out" id="datatableOut" aria-live="polite"></div>
+      </div>
+      <div class="g-code" data-snippet="datatable"></div>
+    </section>
+
+    <!-- ================= Tabs ================= -->
+    <section class="g-section" id="tabs">
+      <div class="g-section-head">
+        <h2>التبويبات <span class="g-en">Tabs</span></h2>
+        <p>تبويبات بشكل حبة مع تنقل بالأسهم (يمين/يسار ينعكسان في RTL) ولوحة محتوى لكل تبويب.</p>
+      </div>
+      <div class="g-demo">
+        <div class="rk-tabs" id="demoTabs">
+          <div role="tablist" aria-label="أقسام المنتج">
+            <button role="tab" type="button" id="tab-overview" aria-selected="true" aria-controls="panel-overview">نظرة عامة</button>
+            <button role="tab" type="button" id="tab-specs" aria-selected="false" aria-controls="panel-specs" tabindex="-1">المواصفات</button>
+            <button role="tab" type="button" id="tab-reviews" aria-selected="false" aria-controls="panel-reviews" tabindex="-1">التقييمات</button>
+          </div>
+          <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+            <p style="margin:0">قهوة عربية فاخرة محمّصة على الطريقة التقليدية، تُطحن عند الطلب لتصلك بأعلى نكهة. مناسبة للضيافة اليومية والمناسبات.</p>
+          </div>
+          <div role="tabpanel" id="panel-specs" aria-labelledby="tab-specs" hidden>
+            <p style="margin:0">الوزن: ٥٠٠ غرام · التحميص: متوسط · المنشأ: إثيوبيا · الصلاحية: ١٢ شهراً من تاريخ التعبئة.</p>
+          </div>
+          <div role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" hidden>
+            <p style="margin:0">متوسط التقييم ٤٫٨ من ٥ بناءً على ٢٣٤ تقييماً. أبرز التعليقات: «نكهة غنية وتوصيل سريع».</p>
+          </div>
+        </div>
+      </div>
+      <div class="g-code" data-snippet="tabs"></div>
+    </section>
+
+    <!-- ================= Modal ================= -->
+    <section class="g-section" id="modal">
+      <div class="g-section-head">
+        <h2>النافذة المنبثقة <span class="g-en">Modal</span></h2>
+        <p>نافذة تحبس التركيز داخلها: جرّب التنقل بـ Tab فلن يخرج التركيز، وEscape للإغلاق مع عودة التركيز إلى الزر الذي فتحها.</p>
+      </div>
+      <div class="g-demo">
+        <div class="g-demo-row">
+          <button class="rk-btn rk-btn--primary" type="button" id="openModalBtn" data-rk-modal-open="demoModalBackdrop">تأكيد حذف المنتج</button>
+        </div>
+        <div class="g-out" id="modalOut" aria-live="polite"></div>
+      </div>
+      <div class="g-code" data-snippet="modal"></div>
+    </section>
+
+    <!-- ================= Toast ================= -->
+    <section class="g-section" id="toast">
+      <div class="g-section-head">
+        <h2>رسائل التنبيه القصيرة <span class="g-en">Toast</span></h2>
+        <p>رسائل قصيرة تظهر وتختفي وحدها، وتصل لقارئات الشاشة دون أن تقاطع المستخدم.</p>
+      </div>
+      <div class="g-demo">
+        <div class="g-demo-row">
+          <button class="rk-btn rk-btn--primary" type="button" data-toast="success">تنبيه نجاح</button>
+          <button class="rk-btn rk-btn--danger" type="button" data-toast="error">تنبيه خطأ</button>
+          <button class="rk-btn rk-btn--secondary" type="button" data-toast="info">تنبيه معلومة</button>
+        </div>
+      </div>
+      <div class="g-code" data-snippet="toast"></div>
+    </section>
+
+    <!-- ================= Pagination ================= -->
+    <section class="g-section" id="pagination">
+      <div class="g-section-head">
+        <h2>ترقيم الصفحات <span class="g-en">Pagination</span></h2>
+        <p>نافذة أرقام صفحات ذكية مع أرقام عربية مشرقية، وأزرار سابق/التالي باتجاهات صحيحة في RTL.</p>
+      </div>
+      <div class="g-demo">
+        <nav class="rk-pagination" id="demoPagination" aria-label="ترقيم الصفحات"></nav>
+        <div class="g-out" id="paginationOut" aria-live="polite"></div>
+      </div>
+      <div class="g-code" data-snippet="pagination"></div>
+    </section>
+
+    <!-- ================= Stepper ================= -->
+    <section class="g-section" id="stepper">
+      <div class="g-section-head">
+        <h2>خطوات التقدم <span class="g-en">Stepper</span></h2>
+        <p>خطوات أفقية تتقدم من اليمين في RTL. استخدم الزرين للتنقل بين خطوات إتمام الطلب.</p>
+      </div>
+      <div class="g-demo">
+        <ol class="rk-stepper" id="demoStepper">
+          <li data-state="current"><span class="rk-step-dot">١</span><span class="rk-step-label">سلة التسوق</span></li>
+          <li data-state="todo"><span class="rk-step-dot">٢</span><span class="rk-step-label">بيانات التوصيل</span></li>
+          <li data-state="todo"><span class="rk-step-dot">٣</span><span class="rk-step-label">الدفع</span></li>
+          <li data-state="todo"><span class="rk-step-dot">٤</span><span class="rk-step-label">التأكيد</span></li>
+        </ol>
+        <div class="g-demo-row" style="margin-block-start:16px">
+          <button class="rk-btn rk-btn--secondary" type="button" id="stepPrev">السابق</button>
+          <button class="rk-btn rk-btn--primary" type="button" id="stepNext">التالي</button>
+        </div>
+        <div class="g-out" id="stepperOut" aria-live="polite"></div>
+      </div>
+      <div class="g-code" data-snippet="stepper"></div>
+    </section>
+
+    <!-- ================= Rating ================= -->
+    <section class="g-section" id="rating">
+      <div class="g-section-head">
+        <h2>التقييم بالنجوم <span class="g-en">Rating</span></h2>
+        <p>نجوم تمتلئ من جهة البداية (اليمين في RTL)، قابلة للاختيار بالأسهم بعد التركيز عليها.</p>
+      </div>
+      <div class="g-demo">
+        <div class="rk-field">
+          <span class="rk-label" id="ratingLabel">قيّم تجربتك</span>
+          <div id="demoRating"></div>
+        </div>
+        <div class="g-out" id="ratingOut" aria-live="polite"></div>
+      </div>
+      <div class="g-code" data-snippet="rating"></div>
+    </section>
+
+    <!-- ================= Search ================= -->
+    <section class="g-section" id="search">
+      <div class="g-section-head">
+        <h2>البحث العربي <span class="g-en">SearchInput</span></h2>
+        <p>بحث فوري يفهم اختلاف كتابة الهمزات والتاء المربوطة: «قهوه» تجد «قهوة»، و«احمد» يجد «أحمد». جرّب بنفسك على قائمة المدن والمنتجات.</p>
+      </div>
+      <div class="g-demo">
+        <div class="rk-search" id="searchDemo" style="max-width:420px">
+          <label class="rk-visually-hidden" for="searchInput">بحث</label>
+          <span class="rk-search__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </span>
+          <input class="rk-input" id="searchInput" type="search" placeholder="ابحث… جرّب: قهوه أو احمد">
+          <button class="rk-search__clear" type="button" id="searchClear" aria-label="مسح البحث" hidden>×</button>
+        </div>
+        <ul class="g-search-results" id="searchResults"></ul>
+        <div class="g-out" id="searchOut" aria-live="polite"></div>
+      </div>
+      <div class="g-code" data-snippet="search"></div>
+    </section>
+
+    <!-- ================= Toggles ================= -->
+    <section class="g-section" id="toggles">
+      <div class="g-section-head">
+        <h2>المفاتيح وخانات الاختيار <span class="g-en">Toggle · Checkbox · Radio</span></h2>
+        <p>مفتاح تبديل وخانات اختيار وأزرار راديو مخصصة بحلقات تركيز واضحة عند التنقل بلوحة المفاتيح.</p>
+      </div>
+      <div class="g-demo">
+        <div class="g-demo-grid">
+          <div>
+            <div class="g-demo-label">مفتاح تبديل</div>
+            <label class="rk-toggle">
+              <input type="checkbox" id="notifyToggle" checked>
+              <span>إشعارات الطلبات</span>
+            </label>
+          </div>
+          <div>
+            <div class="g-demo-label">خانات اختيار</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <label class="rk-checkbox"><input type="checkbox" name="extras" value="gift"><span>تغليف هدايا</span></label>
+              <label class="rk-checkbox"><input type="checkbox" name="extras" value="card" checked><span>بطاقة إهداء</span></label>
+              <label class="rk-checkbox"><input type="checkbox" name="extras" value="fast"><span>توصيل سريع</span></label>
+            </div>
+          </div>
+          <div>
+            <div class="g-demo-label">طريقة الدفع</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <label class="rk-radio"><input type="radio" name="pay" value="card" checked><span>بطاقة ائتمانية</span></label>
+              <label class="rk-radio"><input type="radio" name="pay" value="cod"><span>الدفع عند الاستلام</span></label>
+              <label class="rk-radio"><input type="radio" name="pay" value="wallet"><span>محفظة رقمية</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="g-out" id="togglesOut" aria-live="polite"></div>
+      </div>
+      <div class="g-code" data-snippet="toggles"></div>
+    </section>
+
+    <!-- ================= Badges ================= -->
+    <section class="g-section" id="badges">
+      <div class="g-section-head">
+        <h2>الشارات والرقائق والتنبيهات <span class="g-en">Badges · Chips · Alerts</span></h2>
+        <p>شارات حالة، ورقائق صغيرة يمكن حذفها، وصناديق تنبيه واضحة المعنى لقارئات الشاشة. احذف رقاقة بالضغط على ×.</p>
+      </div>
+      <div class="g-demo">
+        <div class="g-demo-label">الشارات</div>
+        <div class="g-demo-row">
+          <span class="rk-badge rk-badge--success">تم التوصيل</span>
+          <span class="rk-badge rk-badge--warning">قيد المعالجة</span>
+          <span class="rk-badge rk-badge--danger">ملغي</span>
+          <span class="rk-badge rk-badge--info">جديد</span>
+          <span class="rk-badge rk-badge--neutral">مسودة</span>
+        </div>
+        <div class="g-demo-label" style="margin-block-start:18px">الرقائق (مرشحات نشطة)</div>
+        <div class="g-demo-row" id="chipRow">
+          <span class="rk-chip">قهوة <button type="button" aria-label="إزالة مرشح قهوة">×</button></span>
+          <span class="rk-chip">خصم ٢٠٪ <button type="button" aria-label="إزالة مرشح خصم">×</button></span>
+          <span class="rk-chip">متوفر <button type="button" aria-label="إزالة مرشح متوفر">×</button></span>
+        </div>
+        <div class="g-demo-label" style="margin-block-start:18px">التنبيهات</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="rk-alert rk-alert--success" role="status"><div><span class="rk-alert__title">تم الحفظ.</span> حُفظت التغييرات بنجاح.</div></div>
+          <div class="rk-alert rk-alert--warning" role="alert"><div><span class="rk-alert__title">مخزون منخفض.</span> تبقّى ٣ قطع فقط من هذا المنتج.</div></div>
+          <div class="rk-alert rk-alert--danger" role="alert"><div><span class="rk-alert__title">فشل الدفع.</span> تعذّر إتمام الدفع. تحقق من بيانات البطاقة وحاول مجدداً.</div></div>
+          <div class="rk-alert rk-alert--info" role="status"><div><span class="rk-alert__title">تحديث متاح.</span> يوجد تحديث جديد للتطبيق.</div></div>
+        </div>
+        <div class="g-out" id="badgesOut" aria-live="polite"></div>
+      </div>
+      <div class="g-code" data-snippet="badges"></div>
+    </section>
+
+    <!-- ================= Feedback states ================= -->
+    <section class="g-section" id="feedback">
+      <div class="g-section-head">
+        <h2>حالات التحميل والفراغ والتقدم <span class="g-en">Skeleton · EmptyState · Progress</span></h2>
+        <p>أشكال انتظار متحركة، وشكل واضح عند غياب النتائج، وشريط تقدم — وكلها تهدأ إذا فعّل المستخدم تقليل الحركة.</p>
+      </div>
+      <div class="g-demo">
+        <div class="g-demo-grid">
+          <div>
+            <div class="g-demo-label">هيكل التحميل</div>
+            <div class="rk-card" aria-hidden="true">
+              <div class="rk-skeleton" style="height:20px;width:60%;margin-block-end:12px"></div>
+              <div class="rk-skeleton rk-skeleton--text"></div>
+              <div class="rk-skeleton rk-skeleton--text" style="width:70%"></div>
+              <div class="rk-skeleton" style="height:72px;margin-block-start:10px"></div>
+            </div>
+            <p class="rk-hint">جارٍ تحميل المحتوى…</p>
+          </div>
+          <div>
+            <div class="g-demo-label">الحالة الفارغة</div>
+            <div class="rk-empty">
+              <div class="rk-empty__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/></svg>
+              </div>
+              <p class="rk-empty__title">لا توجد طلبات بعد</p>
+              <p class="rk-empty__text">عند إتمام أول طلب ستظهر طلباتك هنا.</p>
+              <button class="rk-btn rk-btn--primary rk-btn--sm" type="button" id="emptyCta" style="margin-block-start:12px">تصفح المنتجات</button>
+            </div>
+          </div>
+          <div>
+            <div class="g-demo-label">شريط التقدم</div>
+            <div class="rk-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65" aria-label="اكتمال الملف الشخصي" id="demoProgress">
+              <div class="rk-progress__bar" style="width:65%"></div>
+            </div>
+            <p class="rk-hint" id="progressLabel">اكتمل ملفك الشخصي بنسبة ٦٥٪</p>
+            <div class="g-demo-row" style="margin-block-start:10px">
+              <button class="rk-btn rk-btn--secondary rk-btn--sm" type="button" id="progressBtn">محاكاة رفع ملف</button>
+            </div>
+          </div>
+        </div>
+        <div class="g-out" id="feedbackOut" aria-live="polite"></div>
+      </div>
+      <div class="g-code" data-snippet="feedback"></div>
+    </section>
+
+    <!-- ================= Avatar & Breadcrumb ================= -->
+    <section class="g-section" id="avatar">
+      <div class="g-section-head">
+        <h2>الصورة الرمزية ومسار التنقل <span class="g-en">Avatar · Breadcrumb</span></h2>
+        <p>صورة رمزية بحرف أول عربي عند غياب الصورة، ومسار تنقل بفواصل تنعكس مع الاتجاه.</p>
+      </div>
+      <div class="g-demo">
+        <div class="g-demo-label">الصور الرمزية</div>
+        <div class="g-demo-row">
+          <span class="rk-avatar" role="img" aria-label="محمد أحمد">م</span>
+          <span class="rk-avatar rk-avatar--lg rk-avatar--accent" role="img" aria-label="سارة خالد">س</span>
+          <span class="rk-avatar rk-avatar--sm" role="img" aria-label="خالد عمر">خ</span>
+          <span class="rk-avatar" role="img" aria-label="نورة">ن</span>
+        </div>
+        <div class="g-demo-label" style="margin-block-start:18px">مسار التنقل</div>
+        <nav class="rk-breadcrumb" aria-label="مسار التنقل">
+          <a href="#top">الرئيسية</a>
+          <span class="rk-sep" aria-hidden="true">‹</span>
+          <a href="#datatable">المنتجات</a>
+          <span class="rk-sep" aria-hidden="true">‹</span>
+          <a href="#datatable">المشروبات</a>
+          <span class="rk-sep" aria-hidden="true">‹</span>
+          <span aria-current="page">قهوة عربية فاخرة</span>
+        </nav>
+      </div>
+      <div class="g-code" data-snippet="avatar"></div>
+    </section>
+
+    <!-- ================= Formatting playground ================= -->
+    <section class="g-section" id="formatting">
+      <div class="g-section-head">
+        <h2>تنسيق الأرقام والتواريخ <span class="g-en">Formatting Playground</span></h2>
+        <p>أدوات تنسيق عربية كاملة: أرقام بنظامين، عملات، وقت نسبي مثل «منذ ساعتين»، وصيغ جمع عربية صحيحة (منتج، منتجان، ٣ منتجات، ١١ منتجاً).</p>
+      </div>
+      <div class="g-demo">
+        <div class="g-demo-grid">
+          <div class="rk-field">
+            <label for="fmtNumber">رقم للتنسيق</label>
+            <input class="rk-input rk-input--ltr" id="fmtNumber" type="number" value="1234567.89">
+          </div>
+          <div class="rk-field">
+            <label for="fmtCount">عدد المنتجات (للجمع)</label>
+            <input class="rk-input" id="fmtCount" type="number" value="3" min="0" max="1000">
+          </div>
+          <div class="rk-field">
+            <label for="fmtMinutes">قبل كم دقيقة؟ (للوقت النسبي)</label>
+            <input class="rk-input" id="fmtMinutes" type="range" min="1" max="10080" value="180">
+            <p class="rk-hint" id="fmtMinutesLabel"></p>
+          </div>
+        </div>
+        <div class="g-out" id="formattingOut" aria-live="polite" style="line-height:2"></div>
+      </div>
+      <div class="g-code" data-snippet="formatting"></div>
+    </section>
+
+    <!-- ================= Tokens ================= -->
+    <section class="g-section" id="tokens">
+      <div class="g-section-head">
+        <h2>ألوان وخطوط جاهزة للتعديل <span class="g-en">Design Tokens</span></h2>
+        <p>كل الألوان والأحجام متغيرات CSS تبدأ بـ <code dir="ltr">--rk-</code> — غيّرها مرة واحدة فيتحدث كل عنصر. بدّل الوضع الليلي من الأعلى لترى قيم المظهر الداكن.</p>
+      </div>
+      <div class="g-demo">
+        <div class="g-demo-label">الألوان</div>
+        <div class="g-swatch-grid" id="colorSwatches"></div>
+        <div class="g-demo-label" style="margin-block-start:22px">المسافات</div>
+        <table class="g-token-table" id="spaceTable">
+          <thead><tr><th>الرمز</th><th>القيمة</th><th>المعاينة</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="g-demo-grid" style="margin-block-start:22px">
+          <div>
+            <div class="g-demo-label">الزوايا</div>
+            <table class="g-token-table" id="radiusTable">
+              <thead><tr><th>الرمز</th><th>القيمة</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div>
+            <div class="g-demo-label">مقياس الخط</div>
+            <div id="typeScale"></div>
+          </div>
+        </div>
+      </div>
+      <div class="g-code" data-snippet="tokens"></div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="g-footer">
+  <div class="g-footer-inner">
+    <img class="logo-light" src="logo-navy.svg" alt="شعار رؤية">
+    <img class="logo-dark" src="logo.svg" alt="شعار رؤية">
+    <span>© 2026 شركة رؤية — مكتبة واجهات عربية مفتوحة المصدر برخصة MIT.</span>
+    <span style="margin-inline-start:auto"><a href="https://github.com/roieaapps-collab/roeia-arabic-ui" target="_blank" rel="noopener">المستودع على GitHub</a></span>
+  </div>
+</footer>
+
+<!-- Modal -->
+<div class="rk-modal-backdrop" id="demoModalBackdrop">
+  <div class="rk-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc" id="demoModal">
+    <div class="rk-modal__header">
+      <span class="rk-modal__title" id="modalTitle">تأكيد الحذف</span>
+      <button class="rk-modal__close" type="button" id="modalClose" data-rk-modal-close aria-label="إغلاق النافذة">×</button>
+    </div>
+    <p id="modalDesc" style="margin:0">سيتم حذف «قهوة عربية فاخرة» نهائياً من المتجر. هل أنت متأكد؟</p>
+    <div class="rk-modal__footer">
+      <button class="rk-btn rk-btn--ghost" type="button" id="modalCancel" data-rk-modal-close>إلغاء</button>
+      <button class="rk-btn rk-btn--danger" type="button" id="modalConfirm" data-rk-modal-close>نعم، احذف</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="gallery.js"></script>
+</body>
+</html>

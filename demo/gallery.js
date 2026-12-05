@@ -1,7 +1,7 @@
 /* Roeia Arabic UI Kit — gallery wiring.
    Component behavior comes from the kit itself (../js/roeia-ui.js init
    functions + helpers); this file only adds gallery chrome and demo glue. */
-import { RoeiaUI as RK } from "../js/roeia-ui.js";
+import { RoeiaUI as RK } from "./roeia-ui.js";
 
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
